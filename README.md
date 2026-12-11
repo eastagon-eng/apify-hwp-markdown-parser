@@ -36,7 +36,7 @@ Example:
 {
   "urls": [
     "https://www.g2b.go.kr/file/attach/2027/notice_12345.hwp",
-    "https://www.busan.go.kr/board/attach/붙임2_공고문.hwpx"
+    "https://www.example.go.kr/board/attach/붙임2_공고문.hwpx"
   ],
   "output_format": "all",
   "table_mode": "auto",
@@ -139,13 +139,13 @@ so re-running a failed batch costs nothing for the failures. Apify's platform us
 ## Use it from an MCP client (Claude, Cursor, …)
 
 Apify exposes every Actor as an MCP tool through the Apify MCP server. Add the server, then call the
-`eastagon-eng/apify-hwp-markdown-parser` tool with the same JSON as above:
+`roselike_nicotiana/apify-hwp-markdown-parser` tool with the same JSON as above:
 
 ```json
 {
   "mcpServers": {
     "apify": {
-      "url": "https://mcp.apify.com/?actors=eastagon-eng/apify-hwp-markdown-parser",
+      "url": "https://mcp.apify.com/?actors=roselike_nicotiana/apify-hwp-markdown-parser",
       "headers": { "Authorization": "Bearer <YOUR_APIFY_TOKEN>" }
     }
   }
@@ -160,7 +160,7 @@ Ask your agent for something like:
 ## Use it from code (no MCP)
 
 ```bash
-curl -X POST "https://api.apify.com/v2/acts/eastagon-eng~apify-hwp-markdown-parser/run-sync-get-dataset-items?token=$APIFY_TOKEN" \
+curl -X POST "https://api.apify.com/v2/acts/roselike_nicotiana~apify-hwp-markdown-parser/run-sync-get-dataset-items?token=$APIFY_TOKEN" \
   -H "Content-Type: application/json" \
   -d '{"urls":["https://example.go.kr/attach/notice.hwp"],"output_format":"markdown"}'
 ```
@@ -171,7 +171,7 @@ Python:
 from apify_client import ApifyClient
 
 client = ApifyClient("<YOUR_APIFY_TOKEN>")
-run = client.actor("eastagon-eng/apify-hwp-markdown-parser").call(run_input={
+run = client.actor("roselike_nicotiana/apify-hwp-markdown-parser").call(run_input={
     "urls": ["https://example.go.kr/attach/notice.hwp"],
     "output_format": "all",
 })
@@ -243,5 +243,5 @@ Actor (`src/converter.py`). `olefile` (BSD) reads the HWP 5.x container, `crypto
 - **오류 코드**: `URL_NOT_FOUND`, `ACCESS_DENIED`, `TOO_LARGE`, `UNSUPPORTED_FORMAT`,
   `CORRUPT_FILE`, `ENCRYPTED`, `EMPTY_DOCUMENT`, `NO_SUPPORTED_FILES_IN_ZIP` 등으로 이유를
   구분해 돌려줍니다.
-- **MCP**: `https://mcp.apify.com/?actors=eastagon-eng/apify-hwp-markdown-parser` 를 MCP 서버로
+- **MCP**: `https://mcp.apify.com/?actors=roselike_nicotiana/apify-hwp-markdown-parser` 를 MCP 서버로
   등록하면 Claude·Cursor에서 도구처럼 호출할 수 있습니다.
