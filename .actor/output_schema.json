@@ -1,0 +1,11 @@
+{
+    "actorOutputSchemaVersion": 1,
+    "title": "Output schema of the HWP / HWPX to Markdown Parser",
+    "properties": {
+        "overview": {
+            "type": "string",
+            "title": "Converted documents",
+            "template": "{{links.apiDefaultDatasetUrl}}/items?view=overview"
+        }
+    }
+}
