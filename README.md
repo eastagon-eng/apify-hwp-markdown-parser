@@ -68,7 +68,7 @@ One dataset item per document (an item per archive member, with `source.entry` n
   "output_format": "all",
   "table_mode": "auto",
   "stats": { "paragraphs": 3, "tables": 2, "merged_tables": 1, "characters": 107 },
-  "markdown": "2027년 부산시 채용 공고 요약\n\n본 문서는 …\n\n<table border=\"1\">\n<thead><tr><td colspan=\"2\">구분<br>공통 항목</td><td>값</td></tr></thead>\n…",
+  "markdown": "2026년 샘플 문서 요약\n\n본 문서는 …\n\n<table border=\"1\">\n<thead><tr><td colspan=\"2\">구분<br>공통 항목</td><td>값</td></tr></thead>\n…",
   "html": "<!doctype html>\n<html lang=\"ko\">…",
   "tables": [
     {

@@ -77,7 +77,7 @@ def test_simple_document_markdown_exact():
     assert record["stats"]["tables"] == 1
     assert record["stats"]["merged_tables"] == 0
     assert record["markdown"] == (
-        "2027년 부산시 채용 공고 요약\n\n"
+        "2026년 샘플 문서 요약\n\n"
         "본 문서는 채용 공고 요약본이며, 아래 표는 모집 분야와 인원을 정리한 것이다.\n\n"
         "접수 기간은 2027년 1월 4일부터 1월 18일까지이다.\n\n"
         "| 모집 분야 | 모집 인원 |\n"

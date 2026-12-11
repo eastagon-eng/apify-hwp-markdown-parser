@@ -907,7 +907,7 @@ def demo_record(options: Options) -> dict[str, Any]:
         cells=list(DEMO_TABLE.cells),
     )
     md, table_html = render_table(table, options.table_mode, [])
-    paragraphs = ["2027년 부산시 채용 공고 요약", "이 결과는 demo_mode 로 만들어진 예시입니다. 실제 문서는 아닙니다."]
+    paragraphs = ["2026년 샘플 문서 요약", "이 결과는 demo_mode 로 만들어진 예시입니다. 실제 문서는 아닙니다."]
     record: dict[str, Any] = {
         "status": "ok",
         "source": {"kind": "demo", "filename": "demo.hwpx"},
