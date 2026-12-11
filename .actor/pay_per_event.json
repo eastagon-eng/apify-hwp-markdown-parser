@@ -1,0 +1,7 @@
+{
+    "document-converted": {
+        "eventTitle": "Document converted",
+        "eventDescription": "Charged once for each HWP/HWPX document converted successfully (every file extracted from a .zip counts as one document). Failed downloads, unsupported, password-protected and empty documents are never charged.",
+        "eventPriceUsd": 0.01
+    }
+}

@@ -1,0 +1,77 @@
+{
+    "$schema": "https://apify.com/schemas/v1/input.ide.json",
+    "title": "HWP / HWPX to Markdown converter",
+    "description": "Give the Actor links to HWP/HWPX files (or paste base64), choose the output, and it returns LLM-ready Markdown, HTML and table JSON. Attachments published on Korean public sites (나라장터, 공공기관 게시판) are supported, including .zip bundles of several documents.",
+    "type": "object",
+    "schemaVersion": 1,
+    "properties": {
+        "urls": {
+            "title": "Document URLs (.hwp / .hwpx / .zip)",
+            "type": "array",
+            "description": "Direct download links to HWP 5.x, HWPX or .zip attachment bundles. Redirects are followed and a browser User-Agent is sent, so links that only work with a browser session (G2B, public institution boards) usually work. Up to 50 MB per file.",
+            "editor": "stringList",
+            "items": {
+                "type": "string"
+            },
+            "prefill": []
+        },
+        "files_base64": {
+            "title": "Files as base64",
+            "type": "array",
+            "description": "Upload documents without a URL: [{\"filename\": \"report.hwpx\", \"data\": \"<base64>\"}]. A data URL (data:...;base64,...) is also accepted. Max 50 MB per file after decoding.",
+            "editor": "json",
+            "items": {
+                "type": "object",
+                "properties": {
+                    "filename": {
+                        "type": "string",
+                        "title": "File name",
+                        "description": "Name used in the dataset item, e.g. report.hwpx. Used to report errors and as the document title in HTML output."
+                    },
+                    "data": {
+                        "type": "string",
+                        "title": "Base64 content",
+                        "description": "Base64 of the file bytes. A data URL (data:...;base64,...) is accepted too; whitespace and missing padding are tolerated."
+                    }
+                }
+            },
+            "prefill": []
+        },
+        "output_format": {
+            "title": "Output format",
+            "type": "string",
+            "description": "\"all\" returns Markdown, HTML and table JSON together. \"markdown\" is the usual choice for LLM/RAG pipelines; \"tables_json\" returns only the structured grid.",
+            "editor": "select",
+            "enum": ["all", "markdown", "html", "tables_json"],
+            "enumTitles": [
+                "All (Markdown + HTML + tables JSON)",
+                "Markdown only",
+                "HTML only",
+                "Tables JSON only"
+            ],
+            "default": "all"
+        },
+        "table_mode": {
+            "title": "Table rendering",
+            "type": "string",
+            "description": "\"auto\" (recommended) renders plain tables as GFM markdown and merged-cell tables as HTML with exact rowspan/colspan, so no cell is misplaced or printed twice. \"gfm\" forces markdown (merges are flattened). \"html\" forces HTML tables.",
+            "editor": "select",
+            "enum": ["auto", "gfm", "html"],
+            "enumTitles": ["Auto (recommended)", "Always GFM markdown", "Always HTML"],
+            "default": "auto"
+        },
+        "extract_zip": {
+            "title": "Extract .zip attachments",
+            "type": "boolean",
+            "description": "When a URL or upload is a .zip, convert every .hwp / .hwpx file inside it (one dataset item per document). Nested archives are expanded one level.",
+            "default": true
+        },
+        "demo_mode": {
+            "title": "Demo mode",
+            "type": "boolean",
+            "description": "When no URL or file is given, return a sample conversion result instead of an error. Useful for trying the Actor in Apify Console.",
+            "default": false
+        }
+    },
+    "required": []
+}

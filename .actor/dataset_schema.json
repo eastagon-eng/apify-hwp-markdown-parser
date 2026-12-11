@@ -1,0 +1,118 @@
+{
+    "$schema": "https://apify.com/schemas/v1/dataset.ide.json",
+    "actorSpecification": 1,
+    "fields": {},
+    "views": {
+        "overview": {
+            "title": "Converted documents",
+            "description": "One item per document (a .zip yields one item per .hwp/.hwpx file inside).",
+            "transformation": {
+                "fields": [
+                    "status",
+                    "source.filename",
+                    "format",
+                    "stats.tables",
+                    "stats.characters",
+                    "markdown"
+                ]
+            },
+            "display": {
+                "component": "table",
+                "properties": {
+                    "status": {
+                        "label": "Status",
+                        "format": "text"
+                    },
+                    "source.filename": {
+                        "label": "File",
+                        "format": "text"
+                    },
+                    "format": {
+                        "label": "Format",
+                        "format": "text"
+                    },
+                    "stats.tables": {
+                        "label": "Tables",
+                        "format": "number"
+                    },
+                    "stats.characters": {
+                        "label": "Characters",
+                        "format": "number"
+                    },
+                    "markdown": {
+                        "label": "Markdown",
+                        "format": "text"
+                    }
+                }
+            }
+        },
+        "errors": {
+            "title": "Errors",
+            "description": "Documents that could not be converted (never charged).",
+            "transformation": {
+                "fields": [
+                    "status",
+                    "error_code",
+                    "message",
+                    "source.filename",
+                    "source.url"
+                ]
+            },
+            "display": {
+                "component": "table",
+                "properties": {
+                    "status": {
+                        "label": "Status",
+                        "format": "text"
+                    },
+                    "error_code": {
+                        "label": "Error code",
+                        "format": "text"
+                    },
+                    "message": {
+                        "label": "Message",
+                        "format": "text"
+                    },
+                    "source.filename": {
+                        "label": "File",
+                        "format": "text"
+                    },
+                    "source.url": {
+                        "label": "URL",
+                        "format": "link"
+                    }
+                }
+            }
+        },
+        "tables": {
+            "title": "Tables",
+            "description": "Structured table data for downstream processing.",
+            "transformation": {
+                "fields": [
+                    "source.filename",
+                    "tables.index",
+                    "tables.rows",
+                    "tables.cols",
+                    "tables.has_merged_cells"
+                ]
+            },
+            "display": {
+                "component": "table",
+                "properties": {
+                    "source.filename": {
+                        "label": "File",
+                        "format": "text"
+                    },
+                    "tables.index": {
+                        "label": "Table #",
+                        "format": "number"
+                    },
+                    "tables.has_merged_cells": {
+                        "label": "Merged cells",
+                        "format": "text"
+                    }
+                }
+            }
+        }
+    }
+}

@@ -1,0 +1,15 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+.ruff_cache/
+
+# Apify local run artifacts
+storage/
+.local-run/
+
+# Editors / OS
+.DS_Store
+.idea/
+.vscode/

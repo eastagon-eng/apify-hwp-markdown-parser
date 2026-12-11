@@ -1,0 +1,22 @@
+{
+    "$schema": "https://apify.com/schemas/v1/actor.ide.json",
+    "actorSpecification": 1,
+    "name": "apify-hwp-markdown-parser",
+    "title": "HWP / HWPX to Markdown, HTML & Tables (Korean documents)",
+    "description": "Convert Korean HWP 5.x and HWPX documents (including merged-cell tables and .zip attachments) into LLM-ready Markdown, HTML and structured table JSON. Pay only for successfully converted documents.",
+    "version": "0.1",
+    "buildTag": "latest",
+    "meta": {
+        "templateId": "python-start",
+        "generatedBy": "claude"
+    },
+    "minMemoryMbytes": 512,
+    "maxMemoryMbytes": 4096,
+    "defaultMemoryMbytes": 1024,
+    "inputSchema": "./input_schema.json",
+    "storages": {
+        "dataset": "./dataset_schema.json"
+    },
+    "dockerfile": "../Dockerfile",
+    "readme": "../README.md"
+}
